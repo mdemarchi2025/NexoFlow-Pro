@@ -1,0 +1,847 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Representa um usuário da plataforma NexoFlow, abrangendo todos os papéis (Superclasse).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Identificador único do usuário (Firebase Auth UID)."
+        },
+        "userType": {
+          "type": "string",
+          "description": "O tipo de usuário (passenger, driver, agency, advertiser, collaborator, candidate, investor, admin).",
+          "enum": ["passenger", "driver", "agency", "advertiser", "collaborator", "candidate", "investor", "admin"]
+        },
+        "profileStatus": {
+          "type": "string",
+          "description": "O status de aprovação do perfil do usuário.",
+          "enum": ["active", "pending_approval", "pending_completion", "rejected", "em_analise", "suspended"]
+        },
+        "firstName": {
+          "type": "string",
+          "description": "O primeiro nome do usuário."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "O sobrenome do usuário."
+        },
+        "email": {
+          "type": "string",
+          "description": "O endereço de e-mail do usuário.",
+          "format": "email"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "O número de telefone do usuário."
+        },
+        "maritalStatus": {
+          "type": "string",
+          "description": "Estado civil do usuário."
+        },
+        "address": {
+            "type": "object",
+            "description": "Endereço completo do usuário.",
+            "properties": {
+                "street": { "type": "string" },
+                "number": { "type": "string" },
+                "complement": { "type": "string" },
+                "neighborhood": { "type": "string" },
+                "city": { "type": "string" },
+                "state": { "type": "string" },
+                "zip": { "type": "string" }
+            }
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL da foto de perfil do usuário.",
+          "format": "uri"
+        },
+        "faceScanUrl": {
+            "type": "string",
+            "description": "Data URI da varredura facial do motorista para verificação de identidade.",
+            "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "O carimbo de data/hora de quando o usuário foi criado.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "O carimbo de data/hora da última atualização do usuário.",
+          "format": "date-time"
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Nome da empresa para anunciantes ou agências."
+        },
+        "cnpj": {
+          "type": "string",
+          "description": "CNPJ para anunciantes ou agências."
+        },
+        "companyWebsite": {
+          "type": "string",
+          "description": "URL do site da empresa.",
+          "format": "uri"
+        },
+        "linkedinUrl": {
+          "type": "string",
+          "description": "URL do perfil do LinkedIn do usuário.",
+          "format": "uri"
+        },
+        "cpf": {
+            "type": "string",
+            "description": "CPF para motoristas."
+        },
+        "rg": {
+            "type": "string",
+            "description": "RG para motoristas."
+        },
+        "cnh": {
+            "type": "string",
+            "description": "CNH para motoristas."
+        },
+        "cnhDate": {
+            "type": "string",
+            "format": "date",
+            "description": "Data de validade da CNH para motoristas."
+        },
+        "cnhType": {
+            "type": "string",
+            "description": "Categoria da CNH para motoristas (ex: 'AB')."
+        },
+        "documents": {
+            "type": "object",
+            "description": "URLs para documentos legais carregados.",
+            "properties": {
+                "contratoSocial": { "type": "string", "format": "uri" },
+                "contratoServico": { "type": "string", "format": "uri" }
+            }
+        },
+        "consent": {
+          "type": "object",
+          "description": "Registra o consentimento do usuário para várias políticas.",
+          "properties": {
+             "contact": { "type": "boolean" },
+             "identity": { "type": "boolean" },
+             "agreement": { "type": "boolean" },
+             "marketing": { "type": "boolean" },
+             "partners": { "type": "boolean" },
+             "driverDeclaration": { "type": "boolean", "description": "Consentimento de que o usuário é um motorista de aplicativo e concorda em fornecer documentos posteriormente." },
+             "timestamp": {"type": "string", "format": "date-time"}
+          }
+        },
+        "referralCode": {
+          "type": "string",
+          "description": "O código de indicação exclusivo para este usuário (especialmente para motoristas)."
+        },
+        "referredBy": {
+          "type": "string",
+          "description": "O código de indicação do usuário que indicou este usuário."
+        },
+        "referralCredited": {
+          "type": "boolean",
+          "description": "Sinalizador para indicar se o ponto de indicação foi creditado ao indicador."
+        },
+        "referralsCount": {
+          "type": "number",
+          "description": "Número total de indicações feitas pelo usuário."
+        },
+        "totalPoints": {
+          "type": "number",
+          "description": "Total de pontos acumulados pelo usuário (passageiro)."
+        },
+        "currentPlanoId": {
+          "type": "string",
+          "description": "ID do plano de assinatura ativo atualmente (referência a /planos_motorista)."
+        },
+        "accumulatedHours": {
+          "type": "number",
+          "description": "Total de horas de conexão acumuladas pelo motorista para desbloqueio de planos."
+        },
+        "saldo": {
+          "type": "number",
+          "description": "Saldo financeiro do anunciante (para campanhas)."
+        },
+        "carteiraDigital": {
+          "type": "object",
+          "description": "Carteira digital do passageiro para recompensas.",
+          "properties": {
+            "balance": { "type": "number" },
+            "currency": { "type": "string", "default": "BRL" }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "userType",
+        "firstName",
+        "lastName",
+        "email",
+        "createdAt",
+        "profileStatus"
+      ]
+    },
+    "Campaign": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Campaign",
+      "type": "object",
+      "description": "Representa uma campanha publicitária criada por um anunciante, com alvos geográficos flexíveis.",
+      "properties": {
+        "id": { "type": "string" },
+        "advertiserId": { "type": "string" },
+        "name": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "budget": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "paused", "completed", "draft", "pending_approval", "rejected", "cancelled"] },
+        "campaignType": { "type": "string", "enum": ["normal", "qrcode", "geolocalized"], "description": "Tipo da campanha para diferentes formas de interação e faturamento." },
+        "mediaUrl": { "type": "string", "format": "uri" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "duration": { "type": "number" },
+        "voucherId": { "type": "string", "description": "ID opcional do voucher associado a esta campanha." },
+        "targeting": {
+            "type": "object",
+            "description": "Define o escopo geográfico da campanha, permitindo alvos múltiplos.",
+            "properties": {
+                "countries": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Lista de IDs de países (ex: ['BR'] para Brasil)."
+                },
+                "states": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Lista de IDs de estados (ex: ['SP', 'RJ'])."
+                },
+                "cities": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "Lista de IDs de cidades."
+                }
+            }
+        }
+      },
+      "required": [ "id", "advertiserId", "name", "startDate", "endDate", "budget", "status", "mediaUrl", "mediaType", "duration" ]
+    },
+    "Voucher": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Voucher",
+      "type": "object",
+      "description": "Representa um voucher de desconto criado por um anunciante, associado a uma pesquisa.",
+      "properties": {
+        "id": { "type": "string" },
+        "advertiserId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "surveyId": { "type": "string", "description": "ID da pesquisa que deve ser respondida para resgatar o voucher." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "advertiserId", "title", "description", "imageUrl", "discountType", "discountValue", "surveyId", "createdAt"]
+    },
+    "Premio": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Premio",
+      "type": "object",
+      "description": "Representa uma transação de pontos (prêmio ou bônus) para um usuário.",
+      "properties": {
+        "id": { "type": "string" },
+        "UID": { "type": "string", "description": "UID do usuário que recebeu os pontos." },
+        "pontos": { "type": "number" },
+        "descricao": { "type": "string" },
+        "status": { "type": "string", "enum": ["Creditado", "Pendente", "Processando"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "UID", "pontos", "descricao", "status", "createdAt"]
+    },
+    "Survey": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Survey",
+        "type": "object",
+        "description": "Representa uma pesquisa com perguntas e opções.",
+        "properties": {
+            "id": { "type": "string" },
+            "advertiserId": { "type": "string" },
+            "title": { "type": "string" },
+            "questions": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "question": { "type": "string" },
+                        "options": { "type": "array", "items": { "type": "string" }}
+                    },
+                    "required": ["question", "options"]
+                }
+            },
+            "createdAt": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "advertiserId", "title", "questions", "createdAt"]
+    },
+    "Painel": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Painel",
+      "type": "object",
+      "description": "Representa um dispositivo de mídia física (painel) instalado em um veículo.",
+      "properties": {
+        "id": { "type": "string" },
+        "numero_serie": { "type": "string" },
+        "modelo": { "type": "string" },
+        "status": { "type": "string", "enum": ["ativo", "inativo", "manutencao"] },
+        "chave_dispositivo": { "type": "string", "description": "Chave de API para autenticação do dispositivo." },
+        "firmware": { "type": "string" }
+      },
+      "required": ["id", "numero_serie", "status"]
+    },
+    "SessaoOperacao": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Sessão de Operação",
+      "type": "object",
+      "description": "Entidade central que registra uma sessão de trabalho de um motorista com um painel em uma cidade específica.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_motorista": { "type": "string", "description": "UID do motorista (da coleção /users)." },
+        "id_painel": { "type": "string", "description": "ID do painel (da coleção /paineis)." },
+        "id_cidade": { "type": "string", "description": "ID da cidade onde a sessão está ocorrendo." },
+        "sessionToken": { "type": "string", "description": "Token único gerado para esta sessão, usado no QR Code dinâmico." },
+        "data_hora_inicio": { "type": "string", "format": "date-time" },
+        "data_hora_fim": { "type": "string", "format": "date-time", "description": "Pode ser nulo se a sessão estiver ativa." },
+        "status": { "type": "string", "enum": ["ativa", "encerrada", "suspensa"] },
+        "tempo_total_sessao": { "type": "number", "description": "Tempo total da sessão em segundos, do início ao fim." },
+        "tempo_valido_movimento": { "type": "number", "description": "Tempo total em segundos em que o veículo esteve em movimento, usado para cálculo de remuneração." }
+      },
+      "required": ["id", "id_motorista", "id_painel", "id_cidade", "data_hora_inicio", "status"]
+    },
+    "SessaoAdministrativa": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Sessão Administrativa",
+      "type": "object",
+      "description": "Registra uma sessão de trabalho de um colaborador ou administrador, incluindo métricas de produtividade e segurança.",
+      "properties": {
+        "id": { "type": "string", "description": "ID único da sessão administrativa." },
+        "id_usuario": { "type": "string", "description": "UID do usuário (da coleção /users)." },
+        "data_inicio_acesso": { "type": "string", "format": "date-time", "description": "Momento exato do login autenticado." },
+        "data_fim_acesso": { "type": "string", "format": "date-time", "description": "Momento do logout, expiração ou encerramento forçado." },
+        "status": { "type": "string", "enum": ["ativa", "encerrada", "expirada", "forçada"], "description": "O estado atual da sessão." },
+        "ip_acesso": { "type": "string", "description": "Endereço IP do início da sessão." },
+        "dispositivo": { "type": "string", "description": "Informações do dispositivo usado para a sessão (ex: User-Agent)." },
+        "tempo_total_conectado": { "type": "number", "description": "Tempo total da sessão em segundos (fim - início)." },
+        "tempo_total_produtivo": { "type": "number", "description": "Tempo em segundos com atividade detectada no sistema." },
+        "tempo_total_inativo": { "type": "number", "description": "Tempo em segundos em que o usuário esteve inativo." }
+      },
+      "required": ["id", "id_usuario", "data_inicio_acesso", "status", "ip_acesso"]
+    },
+    "LogAcaoAdmin": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Log de Ação Administrativa",
+      "type": "object",
+      "description": "Registra uma ação específica realizada por um usuário administrativo, vinculada a uma sessão para auditoria.",
+      "properties": {
+        "id": { "type": "string", "description": "ID único do registro de log." },
+        "id_usuario": { "type": "string", "description": "UID do usuário que realizou a ação." },
+        "id_sessao_admin": { "type": "string", "description": "ID da sessão administrativa ativa durante a ação." },
+        "acao": { "type": "string", "description": "Descrição da ação realizada (ex: 'update_user_status', 'approve_campaign')." },
+        "entidade_afetada": { "type": "string", "description": "A coleção ou tipo de entidade que foi modificada (ex: 'users', 'campaigns')." },
+        "id_referencia": { "type": "string", "description": "O ID do documento específico que foi afetado." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "O momento exato em que a ação ocorreu." },
+        "ip": { "type": "string", "description": "O endereço IP do qual a ação foi originada." }
+      },
+      "required": ["id", "id_usuario", "id_sessao_admin", "acao", "timestamp"]
+    },
+    "TelemetriaSessao": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Telemetria da Sessão",
+      "type": "object",
+      "description": "Registra dados de telemetria de um veículo durante uma sessão de operação.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_sessao": { "type": "string" },
+        "data_hora": { "type": "string", "format": "date-time" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "velocidade": { "type": "number" },
+        "status_movimento": { "type": "string", "enum": ["em_movimento", "parado"] }
+      },
+      "required": ["id", "id_sessao", "data_hora", "latitude", "longitude", "velocidade"]
+    },
+    "SessaoCidadeHistorico": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Histórico de Cidade da Sessão",
+      "type": "object",
+      "description": "Registra a passagem de uma sessão por diferentes cidades.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_sessao": { "type": "string" },
+        "id_cidade": { "type": "string" },
+        "data_inicio": { "type": "string", "format": "date-time" },
+        "data_fim": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "id_sessao", "id_cidade", "data_inicio"]
+    },
+    "RegistroExibicao": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Registro de Exibição",
+      "type": "object",
+      "description": "Registra a exibição de uma única campanha durante uma sessão.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_sessao": { "type": "string" },
+        "id_campanha": { "type": "string" },
+        "data_hora": { "type": "string", "format": "date-time" },
+        "duracao": { "type": "number", "description": "Duração da exibição em segundos." },
+        "geolocalizacao": { 
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lon": { "type": "number" }
+          }
+        },
+        "estimativa_audiencia": { "type": "number", "description": "Número estimado de pessoas impactadas." }
+      },
+      "required": ["id", "id_sessao", "id_campanha", "data_hora", "duracao"]
+    },
+    "Engajamento": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Engajamento do Passageiro",
+      "type": "object",
+      "description": "Registra uma interação de um passageiro com uma campanha durante uma sessão específica.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_passageiro": { "type": "string" },
+        "id_campanha": { "type": "string" },
+        "id_sessao": { "type": "string", "description": "ID da sessão que estava ativa no momento da interação." },
+        "tipo_interacao": { "type": "string", "enum": ["qrcode_scan", "clique", "avaliacao", "resposta_pesquisa"] },
+        "recompensa_gerada": { "type": "number", "description": "Pontos ou valor concedido pela interação." },
+        "data_hora": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "id_passageiro", "id_campanha", "id_sessao", "tipo_interacao", "data_hora"]
+    },
+    "Vaga": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vaga de Emprego",
+      "type": "object",
+      "description": "Representa uma vaga de emprego publicada por um anunciante.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_anunciante": { "type": "string", "description": "ID do anunciante (usuário) que publicou a vaga." },
+        "titulo": { "type": "string" },
+        "descricao": { "type": "string" },
+        "requisitos": { "type": "string" },
+        "status": { "type": "string", "enum": ["aberta", "suspensa", "fechada"] },
+        "data_publicacao": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "id_anunciante", "titulo", "status"]
+    },
+    "Candidatura": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Candidatura",
+      "type": "object",
+      "description": "Registra a aplicação de um passageiro a uma vaga de emprego.",
+      "properties": {
+        "id": { "type": "string" },
+        "id_vaga": { "type": "string" },
+        "id_passageiro": { "type": "string" },
+        "data_envio": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["enviada", "visualizada", "rejeitada", "aprovada"] }
+      },
+      "required": ["id", "id_vaga", "id_passageiro", "data_envio", "status"]
+    },
+    "Plano_Motorista": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Plano do Motorista",
+      "type": "object",
+      "description": "Define os diferentes planos de monetização para motoristas.",
+      "properties": {
+        "id_plano": { "type": "string" },
+        "nome_plano": { "type": "string", "enum": ["Free", "Prata", "Ouro", "Premium"] },
+        "percentual_repasse": { "type": "number", "description": "Percentual da receita de publicidade repassado ao motorista (0 para o plano Free)." },
+        "valor_mensal": { "type": "number", "description": "Custo da assinatura mensal do plano (0 para o plano Free)." },
+        "horas_minimas": { "type": "number", "description": "Horas mínimas mensais para ter direito ao repasse (planos pagos)." },
+        "valor_por_hora": { "type": "number", "description": "Remuneração por hora válida de conexão, aplicável apenas ao plano Free." },
+        "horas_para_desbloqueio": { "type": "number", "description": "Total de horas que um motorista no plano Free deve acumular para migrar para planos pagos." }
+      },
+      "required": ["id_plano", "nome_plano"]
+    },
+    "Motorista_Plano": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Assinatura do Plano do Motorista",
+      "type": "object",
+      "description": "Associa um motorista a um plano específico durante um período.",
+      "properties": {
+        "id_motorista": { "type": "string" },
+        "id_plano": { "type": "string" },
+        "data_inicio": { "type": "string", "format": "date-time" },
+        "data_fim": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["ativo", "cancelado", "suspenso"] }
+      },
+      "required": ["id_motorista", "id_plano", "data_inicio", "status"]
+    },
+    "Faturamento_Mensal": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Faturamento Mensal do Motorista",
+      "type": "object",
+      "description": "Registra o resumo financeiro de um motorista para um determinado mês.",
+      "properties": {
+        "id_motorista": { "type": "string" },
+        "mes_referencia": { "type": "string", "format": "date" },
+        "total_campanhas": { "type": "number", "description": "Valor total gerado pelas campanhas no período." },
+        "percentual_aplicado": { "type": "number" },
+        "valor_motorista": { "type": "number", "description": "Valor final a ser pago ao motorista." },
+        "valor_plataforma": { "type": "number", "description": "Valor retido pela plataforma." },
+        "horas_registradas": { "type": "number" }
+      },
+      "required": ["id_motorista", "mes_referencia", "total_campanhas", "valor_motorista"]
+    },
+    "Regra": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Regra",
+      "type": "object",
+      "description": "Entidade genérica que define uma regra de negócio dinâmica para a plataforma.",
+      "properties": {
+        "id_regra": { "type": "string" },
+        "nome_regra": { "type": "string" },
+        "descricao": { "type": "string" },
+        "tipo_regra": { "type": "string", "enum": ["operacional", "comercial", "seguranca", "antifraude", "territorial", "administrativa"] },
+        "modulo": { "type": "string", "enum": ["sessao", "campanha", "anunciante", "engajamento", "staff", "financeiro"] },
+        "ativa": { "type": "boolean" },
+        "nivel_aplicacao": { "type": "string", "enum": ["cidade", "estado", "pais", "global", "perfil", "campanha", "anunciante"] },
+        "prioridade": { "type": "number" },
+        "data_inicio_vigencia": { "type": "string", "format": "date-time" },
+        "data_fim_vigencia": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id_regra", "nome_regra", "tipo_regra", "modulo", "ativa", "prioridade"]
+    },
+    "CondicaoRegra": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Condição da Regra",
+      "type": "object",
+      "description": "Define uma condição (o 'IF') para uma regra de negócio.",
+      "properties": {
+        "id_condicao": { "type": "string" },
+        "id_regra": { "type": "string" },
+        "campo_alvo": { "type": "string" },
+        "operador": { "type": "string", "enum": [">", "<", "=", "!=", "IN", "BETWEEN"] },
+        "valor": { "type": "string", "description": "Valor da condição, pode ser um número, string, etc." }
+      },
+      "required": ["id_condicao", "id_regra", "campo_alvo", "operador", "valor"]
+    },
+    "AcaoRegra": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Ação da Regra",
+      "type": "object",
+      "description": "Define uma ação (o 'THEN') a ser executada quando as condições de uma regra são atendidas.",
+      "properties": {
+        "id_acao": { "type": "string" },
+        "id_regra": { "type": "string" },
+        "tipo_acao": { "type": "string", "enum": ["bloquear", "pausar_contagem", "suspender", "bonificar", "notificar", "impedir", "permitir"] },
+        "parametro_resultado": { "type": "string", "description": "Parâmetros para a ação, como o valor de um bônus." }
+      },
+      "required": ["id_acao", "id_regra", "tipo_acao"]
+    },
+    "RegraEscopo": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Escopo da Regra",
+      "type": "object",
+      "description": "Define onde ou para quem uma regra específica se aplica.",
+      "properties": {
+        "id_regra": { "type": "string" },
+        "tipo_escopo": { "type": "string", "enum": ["cidade", "estado", "pais", "perfil", "campanha"] },
+        "id_referencia": { "type": "string", "description": "O ID da cidade, estado, perfil, etc." }
+      },
+      "required": ["id_regra", "tipo_escopo", "id_referencia"]
+    },
+    "LogExecucaoRegra": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Log de Execução de Regra",
+      "type": "object",
+      "description": "Registra a execução de uma regra para fins de auditoria e compliance.",
+      "properties": {
+        "id_log": { "type": "string" },
+        "id_regra": { "type": "string" },
+        "entidade_afetada": { "type": "string" },
+        "id_referencia": { "type": "string" },
+        "resultado": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id_log", "id_regra", "entidade_afetada", "timestamp"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": { "$ref": "#/entities/User" },
+          "description": "Armazena perfis para todos os tipos de usuários (Superclasse).",
+          "params": [
+            { "name": "userId", "description": "O UID único do Firebase Auth para o usuário." }
+          ]
+        }
+      },
+      {
+        "path": "/paineis/{painelId}",
+        "definition": {
+          "entityName": "Painel",
+          "schema": { "$ref": "#/entities/Painel" },
+          "description": "Coleção para armazenar todos os dispositivos de mídia física (paineis).",
+          "params": [
+            { "name": "painelId", "description": "O ID único do painel." }
+          ]
+        }
+      },
+      {
+        "path": "/sessoes/{sessaoId}",
+        "definition": {
+          "entityName": "SessaoOperacao",
+          "schema": { "$ref": "#/entities/SessaoOperacao" },
+          "description": "Coleção para registrar todas as sessões de operação dos motoristas.",
+          "params": [
+            { "name": "sessaoId", "description": "O ID único da sessão." }
+          ]
+        }
+      },
+      {
+        "path": "/sessoes_administrativas/{sessaoId}",
+        "definition": {
+          "entityName": "SessaoAdministrativa",
+          "schema": { "$ref": "#/entities/SessaoAdministrativa" },
+          "description": "Coleção para registrar todas as sessões de trabalho dos administradores e colaboradores.",
+          "params": [
+            { "name": "sessaoId", "description": "O ID único da sessão administrativa." }
+          ]
+        }
+      },
+      {
+        "path": "/sessoes_administrativas/{sessaoId}/logs_acoes/{logId}",
+        "definition": {
+          "entityName": "LogAcaoAdmin",
+          "schema": { "$ref": "#/entities/LogAcaoAdmin" },
+          "description": "Subcoleção que armazena o histórico de todas as ações realizadas durante uma sessão administrativa para fins de auditoria.",
+          "params": [
+            { "name": "sessaoId", "description": "O ID da sessão administrativa pai." },
+            { "name": "logId", "description": "O ID único do registro de log." }
+          ]
+        }
+      },
+      {
+        "path": "/sessoes/{sessaoId}/telemetria/{telemetriaId}",
+        "definition": {
+          "entityName": "TelemetriaSessao",
+          "schema": { "$ref": "#/entities/TelemetriaSessao" },
+          "description": "Subcoleção que armazena os registros de telemetria (movimento) de uma sessão.",
+          "params": [
+            { "name": "sessaoId", "description": "O ID da sessão pai." },
+            { "name": "telemetriaId", "description": "O ID único do registro de telemetria." }
+          ]
+        }
+      },
+       {
+        "path": "/sessoes/{sessaoId}/historico_cidades/{historicoId}",
+        "definition": {
+          "entityName": "SessaoCidadeHistorico",
+          "schema": { "$ref": "#/entities/SessaoCidadeHistorico" },
+          "description": "Subcoleção que armazena o histórico de cidades por onde uma sessão passou.",
+          "params": [
+            { "name": "sessaoId", "description": "O ID da sessão pai." },
+            { "name": "historicoId", "description": "O ID único do registro de histórico." }
+          ]
+        }
+      },
+      {
+        "path": "/sessoes/{sessaoId}/exibicoes/{exibicaoId}",
+        "definition": {
+          "entityName": "RegistroExibicao",
+          "schema": { "$ref": "#/entities/RegistroExibicao" },
+          "description": "Subcoleção para registrar cada exibição de anúncio dentro de uma sessão.",
+          "params": [ 
+            { "name": "sessaoId", "description": "O ID da sessão pai." },
+            { "name": "exibicaoId", "description": "O ID único do registro de exibição." }
+          ]
+        }
+      },
+      {
+        "path": "/engagements/{engagementId}",
+        "definition": {
+          "entityName": "Engajamento",
+          "schema": { "$ref": "#/entities/Engajamento" },
+          "description": "Registra todas as interações de passageiros com campanhas.",
+          "params": [ 
+            { "name": "engagementId", "description": "O ID único do engajamento." }
+          ]
+        }
+      },
+      {
+        "path": "/campaigns/{campaignId}",
+        "definition": {
+          "entityName": "Campaign",
+          "schema": { "$ref": "#/entities/Campaign" },
+          "description": "Armazena todas as campanhas publicitárias.",
+          "params": [
+            { "name": "campaignId", "description": "O ID único da campanha." }
+          ]
+        }
+      },
+       {
+        "path": "/vouchers/{voucherId}",
+        "definition": {
+          "entityName": "Voucher",
+          "schema": { "$ref": "#/entities/Voucher" },
+          "description": "Armazena todos os vouchers de desconto criados pelos anunciantes.",
+          "params": [
+            { "name": "voucherId", "description": "O ID único do voucher." }
+          ]
+        }
+      },
+      {
+        "path": "/Premios/{premioId}",
+        "definition": {
+          "entityName": "Premio",
+          "schema": { "$ref": "#/entities/Premio" },
+          "description": "Armazena todos os registros de pontos e bônus concedidos aos usuários.",
+          "params": [
+            { "name": "premioId", "description": "O ID único da transação de prêmio." }
+          ]
+        }
+      },
+      {
+        "path": "/surveys/{surveyId}",
+        "definition": {
+          "entityName": "Survey",
+          "schema": { "$ref": "#/entities/Survey" },
+          "description": "Armazena todas as pesquisas criadas pelos anunciantes.",
+          "params": [
+            { "name": "surveyId", "description": "O ID único da pesquisa." }
+          ]
+        }
+      },
+      {
+        "path": "/planos_motorista/{planoId}",
+        "definition": {
+          "entityName": "Plano_Motorista",
+          "schema": { "$ref": "#/entities/Plano_Motorista" },
+          "description": "Define os detalhes de cada plano de monetização.",
+          "params": [
+            { "name": "planoId", "description": "O ID único do plano (ex: 'prata', 'ouro')." }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/planos/{motoristaPlanoId}",
+        "definition": {
+          "entityName": "Motorista_Plano",
+          "schema": { "$ref": "#/entities/Motorista_Plano" },
+          "description": "Subcoleção que armazena o histórico de planos de um motorista.",
+          "params": [
+             { "name": "userId", "description": "O ID do motorista." },
+             { "name": "motoristaPlanoId", "description": "O ID único da assinatura do plano." }
+          ]
+        }
+      },
+      {
+        "path": "/faturamento_mensal/{faturamentoId}",
+        "definition": {
+          "entityName": "Faturamento_Mensal",
+          "schema": { "$ref": "#/entities/Faturamento_Mensal" },
+          "description": "Resumos de faturamento mensais dos motoristas.",
+          "params": [
+            { "name": "faturamentoId", "description": "O ID único do registro de faturamento." }
+          ]
+        }
+      },
+      {
+        "path": "/vagas/{vagaId}",
+        "definition": {
+          "entityName": "Vaga",
+          "schema": { "$ref": "#/entities/Vaga" },
+          "description": "Coleção de todas as vagas de emprego disponíveis, publicadas por anunciantes.",
+          "params": [
+            { "name": "vagaId", "description": "O ID único da vaga." }
+          ]
+        }
+      },
+      {
+        "path": "/candidaturas/{candidaturaId}",
+        "definition": {
+          "entityName": "Candidatura",
+          "schema": { "$ref": "#/entities/Candidatura" },
+          "description": "Registra todas as candidaturas de usuários a vagas.",
+          "params": [
+            { "name": "candidaturaId", "description": "O ID único da candidatura." }
+          ]
+        }
+      },
+      {
+        "path": "/regras/{regraId}",
+        "definition": {
+          "entityName": "Regra",
+          "schema": { "$ref": "#/entities/Regra" },
+          "description": "Coleção para armazenar todas as regras de negócio dinâmicas da plataforma.",
+          "params": [
+            { "name": "regraId", "description": "O ID único da regra." }
+          ]
+        }
+      },
+      {
+        "path": "/regras/{regraId}/condicoes/{condicaoId}",
+        "definition": {
+          "entityName": "CondicaoRegra",
+          "schema": { "$ref": "#/entities/CondicaoRegra" },
+          "description": "Armazena as condições para uma regra específica.",
+          "params": [
+            { "name": "regraId", "description": "O ID da regra pai." },
+            { "name": "condicaoId", "description": "O ID único da condição." }
+          ]
+        }
+      },
+      {
+        "path": "/regras/{regraId}/acoes/{acaoId}",
+        "definition": {
+          "entityName": "AcaoRegra",
+          "schema": { "$ref": "#/entities/AcaoRegra" },
+          "description": "Armazena as ações para uma regra específica.",
+          "params": [
+            { "name": "regraId", "description": "O ID da regra pai." },
+            { "name": "acaoId", "description": "O ID único da ação." }
+          ]
+        }
+      },
+      {
+        "path": "/regras/{regraId}/escopo/{escopoId}",
+        "definition": {
+          "entityName": "RegraEscopo",
+          "schema": { "$ref": "#/entities/RegraEscopo" },
+          "description": "Define o escopo de aplicação de uma regra.",
+          "params": [
+            { "name": "regraId", "description": "O ID da regra pai." },
+            { "name": "escopoId", "description": "O ID único do registro de escopo." }
+          ]
+        }
+      },
+      {
+        "path": "/logs_execucao_regras/{logId}",
+        "definition": {
+          "entityName": "LogExecucaoRegra",
+          "schema": { "$ref": "#/entities/LogExecucaoRegra" },
+          "description": "Coleção para auditoria de todas as regras executadas pelo motor.",
+          "params": [
+            { "name": "logId", "description": "O ID único do log de execução." }
+          ]
+        }
+      }
+    ]
+  }
+}
+    

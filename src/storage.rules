@@ -1,0 +1,47 @@
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/nexopro-a7639.appspot.com/o {
+    
+    // Função auxiliar para verificar o 'role' do usuário a partir do custom claim
+    function isUserRole(role) {
+      return request.auth.token.role == role;
+    }
+
+    // Permite leitura pública por padrão para facilitar o acesso às mídias.
+    // Adicionado: Permite que administradores listem o conteúdo do bucket para visualização no console.
+    match /{allPaths=**} {
+      allow read;
+      allow list: if isUserRole('admin');
+    }
+
+    // Regras para mídias de anunciantes
+    match /advertisers_media/{userId}/{allPaths=**} {
+      allow write: if request.auth != null && 
+                      (
+                        // O usuário é o dono da pasta ou um administrador
+                        request.auth.uid == userId || isUserRole('admin')
+                      ) &&
+                      request.resource.size < 150 * 1024 * 1024 && // < 150MB
+                      request.resource.contentType.matches('image/.*|video/.*');
+    }
+
+    // Regra para imagens de vouchers
+    match /voucher_images/{userId}/{allPaths=**} {
+        allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Regra para arquivos de reconhecimento facial (privados)
+    match /face_scans/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Regra para fotos de perfil dos usuários
+    match /profile_pictures/{userId}/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024 // Limite de 5MB
+                   && request.resource.contentType.matches('image/jpeg|image/png');
+    }
+  }
+}

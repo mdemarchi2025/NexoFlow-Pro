@@ -1,0 +1,58 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    /* 
+     * =================================================================
+     * 🔒 FUNÇÕES AUXILIARES DE SEGURANÇA
+     * =================================================================
+     */
+    function isUserRole(role) {
+      return request.auth.token.role == role;
+    }
+
+    /* 
+     * =================================================================
+     * 🌐 REGRAS GLOBAIS
+     * =================================================================
+     */
+    match /{allPaths=**} {
+      // Leitura é pública para facilitar o acesso às mídias.
+      allow read;
+      // Admins podem listar todos os arquivos para gerenciamento no console.
+      allow list: if isUserRole('admin');
+    }
+
+    /* 
+     * =================================================================
+     * específicas POR PASTA
+     * =================================================================
+     */
+
+    // Mídias dos anunciantes (vídeos, imagens de campanha)
+    match /advertisers_media/{userId}/{allPaths=**} {
+      allow write: if request.auth != null && 
+                      (request.auth.uid == userId || isUserRole('admin')) &&
+                      request.resource.size < 150 * 1024 * 1024 && // < 150MB
+                      request.resource.contentType.matches('image/.*|video/.*');
+    }
+
+    // Imagens de vouchers geradas por IA ou via upload
+    match /voucher_images/{userId}/{allPaths=**} {
+        allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Fotos de perfil (acesso restrito ao dono)
+    match /profile_pictures/{userId}/{allPaths=**} {
+      allow write: if request.auth != null && request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024 // < 5MB
+                   && request.resource.contentType.matches('image/jpeg|image/png');
+    }
+
+    // Escaneamentos faciais para verificação de identidade (privado)
+    match /face_scans/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

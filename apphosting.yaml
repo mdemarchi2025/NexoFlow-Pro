@@ -1,0 +1,22 @@
+# Configuração do backend para o Firebase App Hosting (Cloud Run)
+runConfig:
+  minInstances: 0
+
+# Variáveis de ambiente disponíveis no BUILD e no RUNTIME
+env:
+  - variable: FIREBASE_PROJECT_ID
+    value: "nexopro-a7639"
+    availability:
+      - BUILD
+      - RUNTIME
+
+  - variable: FIREBASE_CLIENT_EMAIL
+    value: "firebase-adminsdk-fbsvc@nexopro-a7639.iam.gserviceaccount.com"
+    availability:
+      - RUNTIME
+
+  - variable: FIREBASE_PRIVATE_KEY
+    # Mesma chave que você colocou na .env, com \n entre as linhas
+    value: "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQClN2bhJegDGpWR\nNgZa8noCVUOAFTezJIDjtn0z3/Ew4f+dVcA9V0TyFNOul6vCVPA3BkX81idnbsl\n6FdpoyKlQecqFtatrIO4figJz59LLjKWSWYzKNVaCc4BrpnQwgqmH91OOgd0gGRc\n1zU4REeVQUBCneeVrUebfysvzhStQQWdxO/B95cu3LIqQSvbQqPfwjRUgdHOkbjX\n1svFh0NVqYmx/+P2JiKrLUxvw6FZ7eLkC+K2l54jrsR+XJny+UdnjMCDbrTHiBml\nj+FBegtErVdnA8lcckJ17nctnrr2cTLDU+ZCNTER19IVZHl5S+faLnbnOreAlkrQ\nP/lZdzYLAgMBAAECggEASDXivV03/sNLw9/8/xsjwIlLq1uasK2vt9c2+clTPa5J\nbpbgIu9VrwjzTEf2RkWoNsX8Ib+2Z41dEsBuFDm9FsWrJ3Y79kSEfcqF7WPVl6Jl\ncdI63Pln5qaKZ6nMiLWGuf0LWPl78Kt9MibNl/4f21hdocAqS/0kYw497fMAjog9\nBcwCVS/tTjSaW4WPDq94/ldQp3F3Ke7dfifK6xV/+i+Y0ajJ7DSNV3YBMbwLxXAx\n2z4Z8wvZRdLDKFgio97TOWSoWU1UMgrTYH0FfQu6hdQudiGg7cUneVKsJgOLD0f4\nRpt2bslbpWK65fbjCAM+AdAGA2O1XEqdojXbUf7LQQKBgQDQV4qkKdi9bz/7QOox\n+T2ugyBV7aCFxl1pOTFIuwZNTMo2axUuIQ1POk6594EZsu7GED152hLKhWt2PC45\nkeRAowpIij74RvDN500B89Fs3D3ug2S6lk31pMBE0cx82rfKKZbl83P6zCy9uYSd\nUUPpKPpCdCH8GwUhR4Hlas0yUwKBgQDLAnAh5mQcORIlRKTZvf9QHOODZUCd5zCP\n/rFxSKHSrndpSYxDv3JT/rE8fsp4ez1k3fWdpxfuhb0YLY9orEkMszVFQ3VTnqox\ny6C7ZIb7jnK7V4T4HUeb8ZX2psEb8Uxy8dzF35OcKygp1oOVGMgg91yIEnyk8j2H\nFRkwWq3maQKBgEo+B9+8Mco/rLMiTNKGGN7pR0qXpU5Gg98NTGy4iORe6ug9fIy1\npoKHKqrGcjDwPHpEK0QS3ANjTAoUI/zL6mTGNNHowcvDq+gT9rMtaYG7ci5ekDSV\nfy58CS/8+zu6zSezblx/RuMmgwMQ6xsMbIDX42Zu7/Vgw5E6ZCWWy4yVAoGBALl/\npM6VIuzXCUmci7Wa8uxVOV8a6gxe7/TjmWgWIifM27gNSGmvSdyOYY0RnhixI8xD\nNOe1gxykf8DUALJ4mtdL+WUs2sxpssKFen1AwkaiRxwAQLQmrQRFn+4dOV87AcwW\nTNFSFiMhHDX+mYVne5cD8D02B0cBQk9oa/fPJA/hAoGBAITKv0Yb1X6D/C/YuoKm\nC291L8rpznuSohvhq+UxhyXcpBFlfU8u8L/GmC+01QkMnMqElC3O/5wvI2cEae/M\nYYGVci8LT0PfZiYB4nZ071nhfFmyhq7KASSSKRlBa242kJweH4rzx3DfgQ2zrzII\nIQDQ6pXUKKMWHYo9AqGiMcSw\n-----END PRIVATE KEY-----\n"
+    availability:
+      - RUNTIME

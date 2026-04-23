@@ -1,0 +1,54 @@
+
+{
+  "description": "Este arquivo detalha a estrutura de dados para os perfis de usuário na coleção 'users' do Firestore. Use-o como referência para garantir a consistência dos dados entre os aplicativos web e móvel.",
+  "baseProfile": {
+    "title": "Estrutura Base (Comum a Todos)",
+    "fields": {
+      "id": "String (UID do Firebase Auth, obrigatório)",
+      "userType": "String (Enum: 'passenger', 'driver', 'advertiser', 'agency', 'collaborator', 'investor', obrigatório)",
+      "firstName": "String (Obrigatório no cadastro)",
+      "lastName": "String (Obrigatório no cadastro)",
+      "email": "String (Obrigatório no cadastro)",
+      "createdAt": "String (Timestamp ISO, gerado no cadastro)",
+      "photoURL": "String (URL da foto do perfil, opcional)",
+      "points": "Number (Total de 'Nexo Points' acumulados pelo usuário.)",
+      "referralCount": "Number (Contador de indicações bem-sucedidas.)"
+    }
+  },
+  "advertiserProfile": {
+    "title": "Perfil do Anunciante (userType: 'advertiser')",
+    "inherits": "baseProfile",
+    "fields": {
+      "companyName": "String",
+      "cnpj": "String",
+      "companyWebsite": "String (URL, opcional)",
+      "address": {
+        "type": "Map",
+        "fields": {
+          "street": "String",
+          "number": "String",
+          "complement": "String (Opcional)",
+          "neighborhood": "String",
+          "city": "String",
+          "state": "String (UF, 2 caracteres)",
+          "zip": "String (CEP)"
+        }
+      },
+      "consent": {
+        "type": "Map",
+        "fields": {
+          "accepted": "Boolean",
+          "timestamp": "String (Timestamp ISO)"
+        }
+      }
+    }
+  },
+  "passengerProfile": {
+    "title": "Perfil do Passageiro (userType: 'passenger')",
+    "inherits": "baseProfile",
+    "description": "Perfil mais simples, pois a maioria dos dados de engajamento (pontos, recompensas) pode ser armazenada em subcoleções para escalabilidade.",
+    "fields": {
+        "referredBy": "String (UID do motorista que indicou o passageiro, se aplicável)"
+    }
+  }
+}
